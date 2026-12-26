@@ -1,0 +1,49 @@
+1:"$Sreact.fragment"
+3:"/personal-portfolio/_next/static/chunks/1_drow48wmtz2.js"
+4:I[28739,["$3"],"Providers"]
+5:I[39756,["$3"],"default"]
+6:I[37457,["$3"],"default"]
+7:"/personal-portfolio/_next/static/chunks/222j0t7rl63f9.js"
+8:I[22016,["$3","$7"],""]
+9:I[5014,["$3","$7"],"default"]
+10:I[97367,["$3"],"OutletBoundary"]
+11:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$3"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$3"],"$16"]
+:HL["/personal-portfolio/_next/static/chunks/0d3-c_sly-wrh.css","style"]
+2:["$","style",null,{"children":"[data-reveal]{opacity:1!important;transform:none!important}"}]
+b:X
+e:X
+e:C
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"relative isolate grid min-h-[100svh] place-items-center overflow-hidden px-6 text-center","children":[["$","div",null,{"aria-hidden":true,"className":"absolute left-1/2 top-1/2 -z-10 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(129,140,248,0.22),transparent_65%)]"}],["$","div",null,{"children":[["$","p",null,{"className":"font-mono text-sm text-cyan","children":"Error 404"}],["$","h1",null,{"className":"mt-3 font-display text-8xl font-bold tracking-tight sm:text-9xl","children":["$","span",null,{"className":"text-gradient","children":"404"}]}],["$","p",null,{"className":"mx-auto mt-5 max-w-md text-lg text-muted","children":"This page doesn't exist, but the portfolio does."}],["$","$L8",null,{"href":"/","className":"btn btn-primary group mt-9","children":[["$","$L9",null,{"icon":"$0:t:t:d:r:props:children:1:props:children:props:children:2:props:children:props:notFound:0:props:children:1:props:children:3:props:children:0:props:icon","className":"h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1","aria-hidden":true}],"Back to the portfolio"]}]]}]]}],[["$","script","script-0",{"src":"/personal-portfolio/_next/static/chunks/222j0t7rl63f9.js","async":true}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$b"}}]]
+c:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@d","v":"$e","s":"$b"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/personal-portfolio/_next/static/chunks/0d3-c_sly-wrh.css","precedence":"next"}],["$","script","script-0",{"src":"/personal-portfolio/_next/static/chunks/1_drow48wmtz2.js","async":true}]],["$","html",null,{"lang":"en","className":"_0bjUvq_variable RNs2Mq_variable _6GV5LG_variable","children":["$","body",null,{"children":[["$","noscript",null,{"children":"$2"}],["$","a",null,{"href":"#main","className":"skip-link","children":"Skip to content"}],["$","$L4",null,{"children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[["$","main",null,{"className":"relative isolate grid min-h-[100svh] place-items-center overflow-hidden px-6 text-center","children":[["$","div",null,{"aria-hidden":true,"className":"absolute left-1/2 top-1/2 -z-10 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(129,140,248,0.22),transparent_65%)]"}],["$","div",null,{"children":[["$","p",null,{"className":"font-mono text-sm text-cyan","children":"Error 404"}],["$","h1",null,{"className":"mt-3 font-display text-8xl font-bold tracking-tight sm:text-9xl","children":["$","span",null,{"className":"text-gradient","children":"404"}]}],["$","p",null,{"className":"mx-auto mt-5 max-w-md text-lg text-muted","children":"This page doesn't exist, but the portfolio does."}],["$","$L8",null,{"href":"/","className":"btn btn-primary group mt-9","children":[["$","$L9",null,{"icon":{"name":"arrow-left","size":24,"node":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]]},"className":"h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1","aria-hidden":true}],"Back to the portfolio"]}]]}]]}],[]]}]}],["$","div",null,{"className":"noise","aria-hidden":true}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Ahmad Ali\",\"jobTitle\":\"Full-Stack Web Developer\",\"url\":\"https://ahmedbutt53.github.io/personal-portfolio/\",\"image\":\"https://ahmedbutt53.github.io/personal-portfolio/images/ahmad-ali.jpg\",\"email\":\"mailto:buttahmeddd51@gmail.com\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Rawalpindi\",\"addressCountry\":\"PK\"},\"alumniOf\":{\"@type\":\"CollegeOrUniversity\",\"name\":\"COMSATS University Islamabad, Wah Campus\"},\"worksFor\":{\"@type\":\"Organization\",\"name\":\"NoteWander\"},\"sameAs\":[\"https://github.com/ahmedbutt53\"],\"knowsAbout\":[\"Next.js\",\"React.js\",\"Node.js\",\"Django\",\"Flask\",\"FastAPI\",\"Laravel\",\"Firebase\",\"Flutter\",\"n8n\"]}"}}]]}]}]]}],"p":"$@a","v":null,"s":"$b"},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#060812"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Ahmad Ali | Full-Stack Web Developer"}],["$","meta","1",{"name":"description","content":"Full-stack web developer building fast, secure & intelligent web experiences with Next.js, React.js, Node.js, Django, Laravel, Firebase, LLM integrations and n8n automation. Based in Rawalpindi, Pakistan."}],["$","meta","2",{"name":"application-name","content":"Ahmad Ali Portfolio"}],["$","link","3",{"rel":"author","href":"https://github.com/ahmedbutt53"}],["$","meta","4",{"name":"author","content":"Ahmad Ali"}],["$","meta","5",{"name":"keywords","content":"Ahmad Ali,Full-Stack Web Developer,Next.js developer,React.js developer,Node.js,Django,Laravel,Firebase,Flutter,n8n automation,LLM integration,Rawalpindi,Pakistan,portfolio"}],["$","meta","6",{"name":"creator","content":"Ahmad Ali"}],["$","meta","7",{"name":"robots","content":"index, follow"}],["$","link","8",{"rel":"canonical","href":"https://ahmedbutt53.github.io/personal-portfolio/"}],["$","meta","9",{"property":"og:title","content":"Ahmad Ali | Full-Stack Web Developer"}],"$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28"]}]}],null]}],"$L29"]}],"p":"$@2a","v":null,"s":"$b"}},"u":"$@2b","b":"jc0kCxky48nO7sBjkoHvP"}
+2c:I[27201,["$3"],"IconMark"]
+12:null
+18:["$","meta","10",{"property":"og:description","content":"Full-stack web developer building fast, secure & intelligent web experiences with Next.js, React.js, Node.js, Django, Laravel, Firebase, LLM integrations and n8n automation. Based in Rawalpindi, Pakistan."}]
+19:["$","meta","11",{"property":"og:url","content":"https://ahmedbutt53.github.io/personal-portfolio/"}]
+1a:["$","meta","12",{"property":"og:site_name","content":"Ahmad Ali Portfolio"}]
+1b:["$","meta","13",{"property":"og:locale","content":"en_US"}]
+1c:["$","meta","14",{"property":"og:image","content":"https://ahmedbutt53.github.io/personal-portfolio/og-image.jpg"}]
+1d:["$","meta","15",{"property":"og:image:type","content":"image/jpeg"}]
+1e:["$","meta","16",{"property":"og:image:width","content":"1200"}]
+1f:["$","meta","17",{"property":"og:image:height","content":"630"}]
+20:["$","meta","18",{"property":"og:image:alt","content":"Ahmad Ali, Full-Stack Web Developer"}]
+21:["$","meta","19",{"property":"og:type","content":"profile"}]
+22:["$","meta","20",{"name":"twitter:card","content":"summary_large_image"}]
+23:["$","meta","21",{"name":"twitter:title","content":"Ahmad Ali | Full-Stack Web Developer"}]
+24:["$","meta","22",{"name":"twitter:description","content":"Full-stack web developer building fast, secure & intelligent web experiences with Next.js, React.js, Node.js, Django, Laravel, Firebase, LLM integrations and n8n automation. Based in Rawalpindi, Pakistan."}]
+25:["$","meta","23",{"name":"twitter:image","content":"https://ahmedbutt53.github.io/personal-portfolio/og-image.jpg"}]
+26:["$","link","24",{"rel":"icon","href":"/personal-portfolio/icon.svg?icon.02b7q14u4p0xx.svg","sizes":"any","type":"image/svg+xml"}]
+27:["$","link","25",{"rel":"apple-touch-icon","href":"/personal-portfolio/apple-icon.png?apple-icon.35wpjosrh4yva.png","sizes":"180x180","type":"image/png"}]
+28:["$","$L2c","26",{}]
+29:["$","meta",null,{"name":"next-size-adjust","content":""}]
+b:300
+2b:true
+b:C
+d:"$undefined"
+a:"$undefined"
+2a:"$undefined"
+13:"$undefined"
