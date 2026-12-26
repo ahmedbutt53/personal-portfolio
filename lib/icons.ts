@@ -1,0 +1,40 @@
+import {
+  Bot,
+  BrainCircuit,
+  ChartColumn,
+  CodeXml,
+  Database,
+  FileText,
+  Gauge,
+  Layers,
+  MessageCircle,
+  Monitor,
+  Server,
+  ShieldCheck,
+  Smartphone,
+  Terminal,
+  Users,
+  Workflow,
+  type LucideIcon,
+} from "lucide-react";
+import type { IconKey } from "./data";
+
+/** Icon components for the content in lib/data.ts (used by server-rendered sections). */
+export const icons: Record<IconKey, LucideIcon> = {
+  bot: Bot,
+  brain: BrainCircuit,
+  chart: ChartColumn,
+  code: CodeXml,
+  database: Database,
+  file: FileText,
+  gauge: Gauge,
+  layers: Layers,
+  message: MessageCircle,
+  monitor: Monitor,
+  server: Server,
+  shield: ShieldCheck,
+  smartphone: Smartphone,
+  terminal: Terminal,
+  users: Users,
+  workflow: Workflow,
+};
