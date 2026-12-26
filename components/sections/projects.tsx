@@ -1,6 +1,6 @@
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { SiGithub } from "react-icons/si";
-import { featuredProjects, moreProjects, profile, type FeaturedProject, type ProjectLinks } from "@/lib/data";
+import { featuredProjects, moreProjects, profile, type FeaturedProject } from "@/lib/data";
 import { icons } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/reveal";
@@ -9,43 +9,10 @@ import { Section, SectionHeading } from "@/components/ui/section";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { TechChip } from "@/components/ui/tech-chip";
 import { Glow } from "@/components/ui/glow";
+import { ProjectDialog } from "@/components/ui/project-dialog";
+import { ProjectDetailsBody } from "./project-details";
+import { ProjectButtons } from "./project-links";
 import { ProjectVisual } from "./project-visuals";
-
-function ProjectButtons({ links, title, compact = false }: { links: ProjectLinks; title: string; compact?: boolean }) {
-  if (!links.live && !links.source) return null;
-  return (
-    <div className="flex flex-wrap gap-3">
-      {links.live ? (
-        <a
-          href={links.live}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open the live demo of ${title} in a new tab`}
-          className={cn("btn btn-primary group", compact && "btn-sm")}
-        >
-          <ExternalLink className="h-4 w-4" aria-hidden />
-          Live demo
-        </a>
-      ) : null}
-      {links.source ? (
-        <a
-          href={links.source}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`View the source code of ${title} on GitHub`}
-          className={cn("btn btn-secondary group", compact && "btn-sm")}
-        >
-          <SiGithub className="h-4 w-4" aria-hidden />
-          Source code
-          <ArrowUpRight
-            className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            aria-hidden
-          />
-        </a>
-      ) : null}
-    </div>
-  );
-}
 
 function FeaturedCard({ project, index }: { project: FeaturedProject; index: number }) {
   const reversed = index % 2 === 1;
@@ -107,7 +74,23 @@ function FeaturedCard({ project, index }: { project: FeaturedProject; index: num
             ))}
           </div>
           <div className="mt-8">
-            <ProjectButtons links={project.links} title={project.title} />
+            <ProjectButtons
+              links={project.links}
+              title={project.title}
+              compact
+              sourceLabel="Code"
+              details={
+                <ProjectDialog
+                  slug={project.details.slug}
+                  eyebrow={project.type}
+                  title={project.title}
+                  subtitle={project.subtitle}
+                  compact
+                >
+                  <ProjectDetailsBody title={project.title} details={project.details} links={project.links} />
+                </ProjectDialog>
+              }
+            />
           </div>
         </Reveal>
       </div>
@@ -127,7 +110,7 @@ export function Projects() {
             Selected work, <span className="text-gradient">built end to end</span>.
           </>
         }
-        description="From an AI-powered, multi-branch vehicle service hub to a role-based client platform, each built across the full stack."
+        description="From an AI-powered, multi-branch vehicle service hub to a role-based client platform, each built across the full stack. Open any project for the full details."
       />
 
       <div className="space-y-24 sm:space-y-32">
@@ -172,13 +155,41 @@ export function Projects() {
                       <TechChip key={id} id={id} />
                     ))}
                   </div>
-                  {project.links.source || project.links.live ? (
-                    <div className="mt-auto pt-6">
-                      <div className="border-t border-line pt-5">
-                        <ProjectButtons links={project.links} title={project.title} compact />
+                  <div className="mt-auto pt-6">
+                    <div className="border-t border-line pt-5">
+                      <div className="flex min-h-[2.6rem] items-center justify-between gap-3">
+                        <ProjectDialog slug={project.details.slug} eyebrow={project.type} title={project.title} compact>
+                          <ProjectDetailsBody title={project.title} details={project.details} links={project.links} />
+                        </ProjectDialog>
+                        <div className="flex items-center gap-2">
+                          {project.links.live ? (
+                            <a
+                              href={project.links.live}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Open the live demo of ${project.title} in a new tab`}
+                              title="Live demo"
+                              className="icon-btn"
+                            >
+                              <ExternalLink className="h-[1.05rem] w-[1.05rem]" aria-hidden />
+                            </a>
+                          ) : null}
+                          {project.links.source ? (
+                            <a
+                              href={project.links.source}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`View the source code of ${project.title} on GitHub`}
+                              title="Source code on GitHub"
+                              className="icon-btn"
+                            >
+                              <SiGithub className="h-[1.05rem] w-[1.05rem]" aria-hidden />
+                            </a>
+                          ) : null}
+                        </div>
                       </div>
                     </div>
-                  ) : null}
+                  </div>
                 </div>
               </SpotlightCard>
             </Reveal>

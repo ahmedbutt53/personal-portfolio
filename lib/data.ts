@@ -1,5 +1,5 @@
 /**
- * All portfolio content lives here, taken from the CV.
+ * All portfolio content lives here, taken from the CV (project details also from the project code).
  * Update this file to change the text on the site; `**text**` renders as highlighted text.
  */
 import type { TechKey } from "./tech";
@@ -21,7 +21,13 @@ export type IconKey =
   | "smartphone"
   | "terminal"
   | "users"
-  | "workflow";
+  | "workflow"
+  | "calendar"
+  | "clipboard"
+  | "droplet"
+  | "heart"
+  | "utensils"
+  | "wrench";
 
 export const profile = {
   name: "Ahmad Ali",
@@ -216,6 +222,24 @@ export interface ProjectLinks {
   source?: string;
 }
 
+export interface ProjectFeatureGroup {
+  title: string;
+  icon: IconKey;
+  items: string[];
+}
+
+/** The full write-up shown in a project's "View details" dialog. */
+export interface ProjectDetails {
+  /** Short id for the dialog, e.g. "autofix". */
+  slug: string;
+  overview: string;
+  facts: { label: string; value: string }[];
+  features: ProjectFeatureGroup[];
+  /** How the pieces fit together, step by step. */
+  workflow: string[];
+  stackByLayer: { layer: string; items: string[] }[];
+}
+
 export interface FeaturedProject {
   title: string;
   subtitle: string;
@@ -226,6 +250,7 @@ export interface FeaturedProject {
   highlights: { icon: IconKey; label: string }[];
   links: ProjectLinks;
   visual: ProjectVisualKind;
+  details: ProjectDetails;
 }
 
 export const featuredProjects: FeaturedProject[] = [
@@ -252,6 +277,71 @@ export const featuredProjects: FeaturedProject[] = [
       source: "https://github.com/ahmedbutt53/AutoFix-Intelligent-Multi-Branch-Vehicle-Service-Hub",
     },
     visual: "autofix",
+    details: {
+      slug: "autofix",
+      overview:
+        "AutoFix puts every branch of a vehicle service business on one platform. Customers book, pay for and track services online, branch managers run their workshop from a dedicated dashboard, and admins follow bookings, revenue and feedback across all branches. An AI chatbot answers customer questions, and machine-learning models predict when a vehicle needs maintenance.",
+      facts: [
+        { label: "User roles", value: "Customer, branch manager, admin" },
+        { label: "Architecture", value: "React app, Django REST API, FastAPI AI service" },
+        { label: "AI", value: "Chatbot and maintenance prediction" },
+        { label: "Real-time", value: "Live booking tracking and notifications" },
+      ],
+      features: [
+        {
+          title: "For customers",
+          icon: "users",
+          items: [
+            "Sign up with **email OTP verification**, log in with **JWT** and reset a forgotten password by OTP.",
+            "Save vehicles (make, model, year, licence plate) and book a service at any branch for a chosen date and time.",
+            "Pay by card with **Stripe**, with saved cards, payment history and refunds.",
+            "Follow each booking live, from pending to confirmed to completed, on a progress tracker.",
+            "Service history, in-app notifications, and a rating and feedback after every service.",
+          ],
+        },
+        {
+          title: "For branch managers",
+          icon: "wrench",
+          items: [
+            "A service-centre dashboard to manage the branch's bookings and assign staff to each job.",
+            "Services with prices and durations, and staff with their shifts.",
+            "Inventory of parts, fluids, tools and accessories, flagged **low** or **critical** automatically when stock falls below its minimum.",
+            "Branch profile with photos and opening hours for each day of the week.",
+            "Branch reports with line, bar and pie charts.",
+          ],
+        },
+        {
+          title: "For admins",
+          icon: "chart",
+          items: [
+            "An overview of active branches, active users, total bookings and total revenue.",
+            "One panel to manage branches, users, bookings, payments and customer feedback.",
+            "Reports and analytics across all branches.",
+          ],
+        },
+        {
+          title: "AI and automation",
+          icon: "brain",
+          items: [
+            "**AI chatbot**: a neural-network intent classifier (**TensorFlow/Keras** with **NLTK**) trained on 23 intents, from bookings and prices to symptoms such as strange noises or warning lights.",
+            "**Predictive maintenance**: a **Random Forest** model predicts whether a vehicle needs service and a **Gradient Boosting** model predicts which type, from 14 features such as mileage, age and brake, battery and tyre condition. Both use SMOTE class balancing and hyperparameter search.",
+            "Scheduled jobs send booking reminders 24 hours and 1 hour ahead, send maintenance reminders based on each service's interval (an oil change every 3 months, for example), mark past bookings as completed and retry assigning pending ones.",
+          ],
+        },
+      ],
+      workflow: [
+        "The **React** app talks to a **Django REST API** secured with JWT. Booking progress and notifications stream over **WebSockets** (Django Channels).",
+        "Django stores data in **MySQL**, takes card payments through **Stripe** (with webhooks) and runs scheduled jobs with **APScheduler**.",
+        "Chat messages and diagnosis requests go to a **FastAPI** service that hosts the chatbot and the maintenance models.",
+        "**Docker Compose** runs MySQL, Django, React and FastAPI together, and the front end is deployed on **Vercel**.",
+      ],
+      stackByLayer: [
+        { layer: "Front end", items: ["React.js", "React Router", "Bootstrap", "Recharts", "Framer Motion", "Stripe Elements", "Axios"] },
+        { layer: "Back end", items: ["Django 5", "Django REST Framework", "Simple JWT", "Django Channels", "APScheduler", "Stripe API"] },
+        { layer: "AI / ML", items: ["Python", "FastAPI", "TensorFlow / Keras", "NLTK", "scikit-learn", "imbalanced-learn", "pandas"] },
+        { layer: "Data & DevOps", items: ["MySQL", "Docker Compose", "Vercel"] },
+      ],
+    },
   },
   {
     title: "Attendance Management System",
@@ -276,41 +366,248 @@ export const featuredProjects: FeaturedProject[] = [
       source: "https://github.com/ahmedbutt53/Attendance-Management-System-AMS-",
     },
     visual: "ams",
+    details: {
+      slug: "ams",
+      overview:
+        "Built at a software house for a client, this platform lets students and employees mark daily attendance, apply for leave and complete assigned tasks, while admins approve requests, correct records and generate reports. Every important update also reaches the user on WhatsApp.",
+      facts: [
+        { label: "User roles", value: "Student, teacher, HR, admin" },
+        { label: "Modules", value: "Attendance, leave, tasks, grades, reports" },
+        { label: "Notifications", value: "WhatsApp through the Twilio API" },
+        { label: "Platform", value: "Laravel web app with MySQL" },
+      ],
+      features: [
+        {
+          title: "Attendance",
+          icon: "calendar",
+          items: [
+            "One-click daily check-in that blocks a second entry for the same day.",
+            "Admins can add, correct or remove any attendance record for a student.",
+            "A full attendance history for every user.",
+          ],
+        },
+        {
+          title: "Automated grading",
+          icon: "gauge",
+          items: [
+            "A monthly grade from A to F based on days present (A from 26 days, B from 20, C from 15, D from 10).",
+            "Present, absent and approved-leave days are stored for each month, and grades recalculate whenever attendance or leave changes.",
+          ],
+        },
+        {
+          title: "Leave management",
+          icon: "clipboard",
+          items: [
+            "Users apply for leave with dates and a reason.",
+            "Admins approve or reject each request with comments, and approved leave counts in reports and grades.",
+          ],
+        },
+        {
+          title: "Tasks",
+          icon: "file",
+          items: [
+            "Admins write tasks in a **CKEditor** rich-text editor and assign them to selected students.",
+            "Students submit their work, and admins approve or reject each submission with written feedback.",
+            "Every task shows how many submissions came in and how many were approved.",
+          ],
+        },
+        {
+          title: "Reports and admin panel",
+          icon: "chart",
+          items: [
+            "Student reports for any date range, with present, absent and leave days.",
+            "System-wide reports across all users.",
+            "Student management with each student's attendance and grade history.",
+          ],
+        },
+        {
+          title: "Roles and WhatsApp alerts",
+          icon: "message",
+          items: [
+            "Custom roles and permissions: create, edit and delete roles and assign them to users, with a separate admin login.",
+            "Automatic **WhatsApp** messages when attendance is marked or changed, a leave request is submitted, approved or rejected, a task is assigned and a submission is reviewed.",
+          ],
+        },
+      ],
+      workflow: [
+        "Users sign in to a dashboard for their role, and admins sign in separately to the admin panel.",
+        "Laravel controllers validate each action and save it to **MySQL** through Eloquent models.",
+        "Attendance and leave changes recalculate that month's grade automatically.",
+        "A dedicated WhatsApp service sends each alert through **Twilio**, with a log mode for development.",
+      ],
+      stackByLayer: [
+        { layer: "Back end", items: ["Laravel", "PHP", "Eloquent ORM", "Route middleware"] },
+        { layer: "Front end", items: ["Blade templates", "Custom CSS", "CKEditor"] },
+        { layer: "Database", items: ["MySQL"] },
+        { layer: "Integrations", items: ["Twilio WhatsApp API"] },
+      ],
+    },
   },
 ];
 
 export interface MoreProject {
   title: string;
+  /** Short label shown above the title in the details dialog. */
+  type: string;
   description: string;
   stack: TechKey[];
   links: ProjectLinks;
   visual: ProjectVisualKind;
+  details: ProjectDetails;
 }
 
 export const moreProjects: MoreProject[] = [
   {
     title: "Meal Recommendation System",
+    type: "Full-stack web app",
     description:
       "Built a dynamic web app that serves personalized meal suggestions, with user authentication, full CRUD operations and MongoDB integration.",
     stack: ["react", "nodejs", "mongodb"],
     links: {},
     visual: "meal",
+    details: {
+      slug: "meal",
+      overview:
+        "A full-stack web app that suggests meals tailored to each user. People create an account, manage their data through full create, read, update and delete operations, and get personalised meal suggestions, with everything stored in MongoDB.",
+      facts: [
+        { label: "Focus", value: "Personalised meal suggestions" },
+        { label: "Stack", value: "React.js, Node.js, MongoDB" },
+        { label: "Core features", value: "User accounts and full CRUD" },
+      ],
+      features: [
+        {
+          title: "What it does",
+          icon: "utensils",
+          items: [
+            "Personalised meal suggestions for each user.",
+            "User accounts with sign-up and login.",
+            "Full CRUD: create, view, update and delete data.",
+            "Data stored and queried in **MongoDB**.",
+          ],
+        },
+      ],
+      workflow: [
+        "A **React.js** front end where users browse suggestions and manage their data.",
+        "A **Node.js** back end that handles authentication and the CRUD operations.",
+        "**MongoDB** stores users and meal data.",
+      ],
+      stackByLayer: [
+        { layer: "Front end", items: ["React.js"] },
+        { layer: "Back end", items: ["Node.js"] },
+        { layer: "Database", items: ["MongoDB"] },
+      ],
+    },
   },
   {
     title: "Clinic Appointment System",
+    type: "Web app",
     description:
       "Streamlined clinic workflows with appointment scheduling, patient-record management and a dedicated admin dashboard.",
     stack: ["laravel", "php", "mysql"],
     links: { source: "https://github.com/ahmedbutt53/Clinic-appointment-booking-system" },
     visual: "clinic",
+    details: {
+      slug: "clinic",
+      overview:
+        "A clinic management web app where staff register patients, book appointments with doctors and manage every appointment from one dashboard, behind secure logins.",
+      facts: [
+        { label: "Framework", value: "Laravel 12 on PHP 8.2" },
+        { label: "Records", value: "Patients, doctors, appointments" },
+        { label: "Sign-in", value: "Laravel Breeze" },
+      ],
+      features: [
+        {
+          title: "Appointments",
+          icon: "calendar",
+          items: [
+            "Book an appointment by choosing the doctor, the patient and the date.",
+            "View, edit and delete appointments, and track the status of each one.",
+            "Doctors are stored with their specialization.",
+          ],
+        },
+        {
+          title: "Patients",
+          icon: "users",
+          items: [
+            "Patient registration with validated name, email and phone number.",
+            "Each email can be registered only once, so patient records stay unique.",
+          ],
+        },
+        {
+          title: "Accounts and security",
+          icon: "shield",
+          items: [
+            "Login, registration, password reset and email verification with **Laravel Breeze**.",
+            "Profile management, and pages that only signed-in users can open.",
+          ],
+        },
+      ],
+      workflow: [
+        "**Blade** views styled with **Tailwind CSS** and **Alpine.js**, bundled with **Vite**.",
+        "Laravel resource controllers validate every request before saving it.",
+        "Eloquent models link each appointment to a doctor and a patient in **MySQL**.",
+      ],
+      stackByLayer: [
+        { layer: "Back end", items: ["Laravel 12", "PHP 8.2", "Eloquent ORM", "Laravel Breeze"] },
+        { layer: "Front end", items: ["Blade", "Tailwind CSS", "Alpine.js", "Vite"] },
+        { layer: "Database", items: ["MySQL"] },
+      ],
+    },
   },
   {
     title: "Blood Donation Mobile App",
+    type: "Mobile app",
     description:
       "Created a real-time app that matches blood donors with recipients, powered by Firebase Authentication and a cloud database.",
     stack: ["flutter", "firebase"],
     links: { source: "https://github.com/ahmedbutt53/Blood-Donation-App" },
     visual: "blood",
+    details: {
+      slug: "blood",
+      overview:
+        "A Flutter app that connects blood donors with people who need blood. After signing up, users choose to donate or to request blood, and donor lists and requests update in real time.",
+      facts: [
+        { label: "Platform", value: "Flutter for Android, iOS and web" },
+        { label: "Back end", value: "Firebase Authentication and Cloud Firestore" },
+        { label: "User roles", value: "Donor, receiver" },
+      ],
+      features: [
+        {
+          title: "Accounts and roles",
+          icon: "users",
+          items: [
+            "Email and password sign-up and login with **Firebase Authentication**.",
+            "Users choose a role: donor, to donate blood, or receiver, to request blood for themselves or someone else.",
+            "A profile screen to keep details up to date.",
+          ],
+        },
+        {
+          title: "Donors",
+          icon: "heart",
+          items: [
+            "Donors register their blood group, units available, location and contact number.",
+            "A donor list with search by name or location and a blood-group filter.",
+          ],
+        },
+        {
+          title: "Blood requests",
+          icon: "droplet",
+          items: [
+            "Receivers post requests with blood group, units needed, location, contact number and urgency: low, medium, high or critical.",
+            "Users see the requests that match their blood group, and request lists show the newest first.",
+          ],
+        },
+      ],
+      workflow: [
+        "**Firebase Authentication** handles sign-up and login.",
+        "Donor and receiver details are saved to **Cloud Firestore**.",
+        "Lists listen to live Firestore streams, so new donors and requests appear instantly.",
+      ],
+      stackByLayer: [
+        { layer: "Mobile", items: ["Flutter", "Dart"] },
+        { layer: "Back end", items: ["Firebase Authentication", "Cloud Firestore"] },
+      ],
+    },
   },
 ];
 

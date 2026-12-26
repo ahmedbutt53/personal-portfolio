@@ -16,12 +16,14 @@ Built with Next.js, TypeScript, Tailwind CSS and Motion, and exported as a fast 
 | **What I do** | Full-stack web, AI integration, workflow automation and cross-platform mobile |
 | **Tech stack** | 35+ technologies grouped by languages, front-end, back-end, databases, mobile, AI & automation and tools |
 | **Experience** | NoteWander, Revotic AI, DevelopersHub Corporation and SyntecxHub |
-| **Projects** | AutoFix (final year project), Attendance Management System, Meal Recommendation System, Clinic Appointment System and Blood Donation Mobile App |
-| **Contact** | Email, phone, GitHub and a message form that opens your email app |
+| **Projects** | AutoFix (final year project), Attendance Management System, Meal Recommendation System, Clinic Appointment System and Blood Donation Mobile App, each with a "View details" write-up |
+| **Contact** | Email, WhatsApp, phone, GitHub and a message form that sends straight to the inbox |
 
 ## Highlights
 
 - Animated, responsive design: scroll reveals, a typewriter headline, spotlight cards, a timeline that fills as you scroll and animated project mock-ups
+- A "View details" write-up for every project: overview, key features, how it works and the tech stack layer by layer
+- Contact form that delivers messages to the inbox, plus a "Send on WhatsApp" button
 - Works on phones, tablets and desktops, with no horizontal scrolling at any size
 - Accessible: keyboard navigation, a skip link, visible focus rings, screen-reader text, and reduced motion for visitors who ask for it
 - Content stays visible even with JavaScript turned off
@@ -58,7 +60,7 @@ Then open http://localhost:3000.
 
 All text lives in one file, so the CV and the site stay in sync:
 
-- **`lib/data.ts`**: profile, summary, education, skills, experience and projects. Wrap words in `**double asterisks**` to make them bold.
+- **`lib/data.ts`**: profile, summary, education, skills, experience and projects, including each project's `details` (the "View details" write-up). Wrap words in `**double asterisks**` to make them bold.
 - **`lib/tech.ts`** and **`lib/tech-icons.ts`**: the name, brand colour and logo of each technology.
 - **`public/Ahmad_Ali_CV.pdf`**: the CV that the download buttons serve. Replace it with the same file name.
 - **`public/images/`**: profile photos and the AutoFix logo.

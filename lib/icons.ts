@@ -1,11 +1,15 @@
 import {
   Bot,
   BrainCircuit,
+  CalendarCheck,
   ChartColumn,
+  ClipboardCheck,
   CodeXml,
   Database,
+  Droplet,
   FileText,
   Gauge,
+  HeartPulse,
   Layers,
   MessageCircle,
   Monitor,
@@ -14,7 +18,9 @@ import {
   Smartphone,
   Terminal,
   Users,
+  UtensilsCrossed,
   Workflow,
+  Wrench,
   type LucideIcon,
 } from "lucide-react";
 import type { IconKey } from "./data";
@@ -37,4 +43,10 @@ export const icons: Record<IconKey, LucideIcon> = {
   terminal: Terminal,
   users: Users,
   workflow: Workflow,
+  calendar: CalendarCheck,
+  clipboard: ClipboardCheck,
+  droplet: Droplet,
+  heart: HeartPulse,
+  utensils: UtensilsCrossed,
+  wrench: Wrench,
 };
