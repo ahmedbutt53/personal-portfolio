@@ -8,6 +8,7 @@ import { profile } from "@/lib/data";
 import { asset } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/section";
+import { EmailLink } from "@/components/ui/email-link";
 import { TechIcon } from "@/components/ui/tech-icon";
 import { Typewriter } from "@/components/ui/typewriter";
 import { tech, type TechKey } from "@/lib/tech";
@@ -32,7 +33,7 @@ const floatingTech: { id: TechKey; className: string; delay: string }[] = [
 
 const contactLinks = [
   { label: "GitHub", href: profile.github, Icon: SiGithub, external: true },
-  { label: `Email ${profile.email}`, href: `mailto:${profile.email}`, Icon: Mail, external: false },
+  { label: `Email ${profile.email}`, Icon: Mail, email: true },
   { label: "Chat on WhatsApp", href: profile.whatsappHref, Icon: SiWhatsapp, external: true },
   { label: `Call ${profile.phone}`, href: profile.phoneHref, Icon: Phone, external: false },
 ];
@@ -167,18 +168,25 @@ export function Hero() {
             className="mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 lg:justify-start"
           >
             <div className="flex items-center gap-2.5">
-              {contactLinks.map(({ label, href, Icon, external }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  title={label}
-                  className="icon-btn"
-                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                >
-                  <Icon className="h-[1.05rem] w-[1.05rem]" aria-hidden />
-                </a>
-              ))}
+              {contactLinks.map(({ label, href, Icon, external, email }) => {
+                const icon = <Icon className="h-[1.05rem] w-[1.05rem]" aria-hidden />;
+                return email ? (
+                  <EmailLink key={label} aria-label={label} title={label} className="icon-btn">
+                    {icon}
+                  </EmailLink>
+                ) : (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    title={label}
+                    className="icon-btn"
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  >
+                    {icon}
+                  </a>
+                );
+              })}
             </div>
             <span className="hidden h-6 w-px bg-line sm:block" aria-hidden />
             <span className="inline-flex items-center gap-2 text-sm text-muted">

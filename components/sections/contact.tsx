@@ -4,7 +4,9 @@ import { useState, type FormEvent, type MouseEvent } from "react";
 import { ArrowUpRight, Check, CircleAlert, Copy, LoaderCircle, Mail, MapPin, Phone, Send } from "lucide-react";
 import { SiGithub, SiWhatsapp } from "react-icons/si";
 import { profile } from "@/lib/data";
+import { openEmailDraft, type EmailDraft } from "@/lib/email";
 import { SITE_URL } from "@/lib/site";
+import { EmailLink, usePrefersMailApp } from "@/components/ui/email-link";
 import { Reveal } from "@/components/ui/reveal";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { Glow } from "@/components/ui/glow";
@@ -26,7 +28,7 @@ type Status =
   | { kind: "sending" }
   | { kind: "sent" }
   | { kind: "whatsapp" }
-  | { kind: "error"; fields: Fields };
+  | { kind: "error"; fields: Fields; ownerNote?: string };
 
 function readFields(form: HTMLFormElement): Fields {
   const data = new FormData(form);
@@ -40,16 +42,33 @@ function whatsappLink({ name, email, message }: Fields) {
   return `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(`${intro}\n\n${message}`)}`;
 }
 
-function mailtoLink({ name, email, message }: Fields) {
-  const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
-  const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
-  return `mailto:${profile.email}?subject=${subject}&body=${body}`;
+/** The same message as an email to me, for Gmail or the phone's mail app. */
+function emailDraft({ name, email, message }: Fields): EmailDraft {
+  return { subject: `Portfolio enquiry from ${name}`, body: `${message}\n\n${name}\n${email}` };
+}
+
+/**
+ * When I test the form with my own email address, say why FormSubmit refused the message (usually
+ * its one-time activation). Visitors never see this.
+ */
+function ownerNote(fields: Fields, error: unknown) {
+  if (fields.email.toLowerCase() !== profile.email.toLowerCase()) return undefined;
+  const intro = "Note for Ahmad (shown only because you used your own email):";
+  const reason = error instanceof Error ? error.message : String(error);
+  if (/activat/i.test(reason)) {
+    return `${intro} FormSubmit is waiting for its one-time activation. In ${profile.email}, open the email from FormSubmit (check Spam and Promotions too) and click "Activate Form". After that, messages from this form arrive in your inbox.`;
+  }
+  if (error instanceof TypeError) {
+    return `${intro} this browser couldn't reach FormSubmit (formsubmit.co). Check your internet connection or try another network.`;
+  }
+  return `${intro} FormSubmit replied "${reason}".`;
 }
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const sending = status.kind === "sending";
+  const mailApp = usePrefersMailApp();
 
   async function copyEmail() {
     try {
@@ -57,7 +76,7 @@ export function Contact() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = `mailto:${profile.email}`;
+      openEmailDraft();
     }
   }
 
@@ -86,12 +105,14 @@ export function Contact() {
           _captcha: "false",
         }),
       });
-      const result = (await response.json().catch(() => ({}))) as { success?: string | boolean };
-      if (!response.ok || String(result.success) !== "true") throw new Error("Message not delivered");
+      const result = (await response.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+      if (!response.ok || String(result.success) !== "true") {
+        throw new Error(result.message || `unexpected reply (HTTP ${response.status})`);
+      }
       form.reset();
       setStatus({ kind: "sent" });
-    } catch {
-      setStatus({ kind: "error", fields });
+    } catch (error) {
+      setStatus({ kind: "error", fields, ownerNote: ownerNote(fields, error) });
     }
   }
 
@@ -111,7 +132,7 @@ export function Contact() {
   }
 
   const channels = [
-    { label: "Email", value: profile.email, href: `mailto:${profile.email}`, Icon: Mail, tone: "text-cyan bg-cyan/10" },
+    { label: "Email", value: profile.email, email: true, Icon: Mail, tone: "text-cyan bg-cyan/10" },
     {
       label: "WhatsApp",
       value: "Chat with me on WhatsApp",
@@ -148,7 +169,7 @@ export function Contact() {
 
       <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
         <div className="flex flex-col gap-4">
-          {channels.map(({ label, value, href, Icon, tone, external }, i) => {
+          {channels.map(({ label, value, href, email, Icon, tone, external }, i) => {
             const content = (
               <>
                 <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${tone}`}>
@@ -158,7 +179,7 @@ export function Contact() {
                   <span className="block text-xs font-semibold uppercase tracking-wider text-subtle">{label}</span>
                   <span className="mt-0.5 block truncate font-medium text-ink">{value}</span>
                 </span>
-                {href ? (
+                {href || email ? (
                   <ArrowUpRight
                     className="h-5 w-5 shrink-0 text-subtle transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
                     aria-hidden
@@ -168,12 +189,15 @@ export function Contact() {
             );
             const cardClass =
               "group flex items-center gap-4 rounded-2xl border border-line bg-surface/70 p-4 transition-all duration-300";
+            const linkClass = `${cardClass} hover:-translate-y-0.5 hover:border-white/20 hover:bg-surface-2/80`;
             return (
               <Reveal key={label} delay={0.06 * i} x={-20} y={0}>
-                {href ? (
+                {email ? (
+                  <EmailLink className={linkClass}>{content}</EmailLink>
+                ) : href ? (
                   <a
                     href={href}
-                    className={`${cardClass} hover:-translate-y-0.5 hover:border-white/20 hover:bg-surface-2/80`}
+                    className={linkClass}
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   >
                     {content}
@@ -282,28 +306,32 @@ export function Contact() {
                 </p>
               ) : null}
               {status.kind === "error" ? (
-                <p className="flex items-start gap-2 text-amber">
-                  <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-                  <span>
-                    Sorry, the message couldn&apos;t be sent right now. Please{" "}
+                <div className="rounded-2xl border border-amber/25 bg-amber/[0.06] p-4">
+                  <p className="flex items-start gap-2 text-amber">
+                    <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                    <span>
+                      The form couldn&apos;t send it just now, but your message is ready. Send it with one click:
+                    </span>
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2.5">
+                    <EmailLink {...emailDraft(status.fields)} className="btn btn-secondary btn-sm">
+                      <Mail className="h-4 w-4" aria-hidden />
+                      {mailApp ? "Send by email" : "Send with Gmail"}
+                    </EmailLink>
                     <a
                       href={whatsappLink(status.fields)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-ink underline decoration-amber/60 underline-offset-4 hover:decoration-amber"
+                      className="btn btn-whatsapp btn-sm"
                     >
-                      send it on WhatsApp
-                    </a>{" "}
-                    or{" "}
-                    <a
-                      href={mailtoLink(status.fields)}
-                      className="font-semibold text-ink underline decoration-amber/60 underline-offset-4 hover:decoration-amber"
-                    >
-                      email it to me
+                      <SiWhatsapp className="h-4 w-4" aria-hidden />
+                      Send on WhatsApp
                     </a>
-                    .
-                  </span>
-                </p>
+                  </div>
+                  {status.ownerNote ? (
+                    <p className="mt-3 border-t border-amber/20 pt-3 text-xs leading-relaxed text-muted">{status.ownerNote}</p>
+                  ) : null}
+                </div>
               ) : null}
             </div>
           </form>

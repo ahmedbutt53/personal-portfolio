@@ -2,6 +2,7 @@ import { Mail, Phone } from "lucide-react";
 import { SiGithub, SiWhatsapp } from "react-icons/si";
 import { navLinks, profile } from "@/lib/data";
 import { Container } from "@/components/ui/section";
+import { EmailLink } from "@/components/ui/email-link";
 import { Logo } from "@/components/ui/logo";
 
 const YEAR = new Date().getFullYear();
@@ -40,9 +41,9 @@ export function Footer() {
               <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="icon-btn">
                 <SiGithub className="h-[1.05rem] w-[1.05rem]" aria-hidden />
               </a>
-              <a href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`} className="icon-btn">
+              <EmailLink aria-label={`Email ${profile.email}`} className="icon-btn">
                 <Mail className="h-[1.05rem] w-[1.05rem]" aria-hidden />
-              </a>
+              </EmailLink>
               <a
                 href={profile.whatsappHref}
                 target="_blank"
