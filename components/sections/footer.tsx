@@ -1,5 +1,5 @@
 import { Mail, Phone } from "lucide-react";
-import { SiGithub } from "react-icons/si";
+import { SiGithub, SiWhatsapp } from "react-icons/si";
 import { navLinks, profile } from "@/lib/data";
 import { Container } from "@/components/ui/section";
 import { Logo } from "@/components/ui/logo";
@@ -42,6 +42,15 @@ export function Footer() {
               </a>
               <a href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`} className="icon-btn">
                 <Mail className="h-[1.05rem] w-[1.05rem]" aria-hidden />
+              </a>
+              <a
+                href={profile.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp"
+                className="icon-btn"
+              >
+                <SiWhatsapp className="h-[1.05rem] w-[1.05rem]" aria-hidden />
               </a>
               <a href={profile.phoneHref} aria-label={`Call ${profile.phone}`} className="icon-btn">
                 <Phone className="h-[1.05rem] w-[1.05rem]" aria-hidden />

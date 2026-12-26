@@ -31,6 +31,10 @@ export const profile = {
   email: "buttahmeddd51@gmail.com",
   phone: "+92 337 7089909",
   phoneHref: "tel:+923377089909",
+  /** WhatsApp number in international format without "+", for wa.me links. */
+  whatsapp: "923377089909",
+  /** Opens a WhatsApp chat with a greeting, so you can tell the message came from the portfolio. */
+  whatsappHref: `https://wa.me/923377089909?text=${encodeURIComponent("Hi Ahmad, I found your portfolio and would like to connect.")}`,
   github: "https://github.com/ahmedbutt53",
   githubHandle: "ahmedbutt53",
   cv: "/Ahmad_Ali_CV.pdf",

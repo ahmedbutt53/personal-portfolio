@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, type Variants } from "motion/react";
 import { ArrowRight, Briefcase, Download, Mail, MapPin, Phone } from "lucide-react";
-import { SiGithub } from "react-icons/si";
+import { SiGithub, SiWhatsapp } from "react-icons/si";
 import { profile } from "@/lib/data";
 import { asset } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -33,6 +33,7 @@ const floatingTech: { id: TechKey; className: string; delay: string }[] = [
 const contactLinks = [
   { label: "GitHub", href: profile.github, Icon: SiGithub, external: true },
   { label: `Email ${profile.email}`, href: `mailto:${profile.email}`, Icon: Mail, external: false },
+  { label: "Chat on WhatsApp", href: profile.whatsappHref, Icon: SiWhatsapp, external: true },
   { label: `Call ${profile.phone}`, href: profile.phoneHref, Icon: Phone, external: false },
 ];
 
